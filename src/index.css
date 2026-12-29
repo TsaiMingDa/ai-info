@@ -16,6 +16,7 @@
   --author-boris-text: #2980b9;
   --author-trq: #edf7ed;
   --author-trq-text: #27ae60;
+  --author-poteto-text: #a0651a;
   --author-claude: #f3eefb;
   --author-claude-text: #8e44ad;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif;
@@ -96,6 +97,7 @@ h1 { font-size: 22px; font-weight: 700; letter-spacing: -.3px; }
 .author-tab.active { background: var(--text); color: #fff; border-color: var(--text); }
 .author-tab--boris_cherny.active { background: var(--author-boris-text); border-color: var(--author-boris-text); }
 .author-tab--trq212.active { background: var(--author-trq-text); border-color: var(--author-trq-text); }
+.author-tab--poteto.active { background: var(--author-poteto-text); border-color: var(--author-poteto-text); }
 .author-tab--claudeai.active { background: var(--author-claude-text); border-color: var(--author-claude-text); }
 
 /* ─── Cards ─── */

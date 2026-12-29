@@ -116,7 +116,7 @@ $dates | Format-Table -AutoSize
 
 對 `{TARGET_DATES}` 中每個 **Mode = supplement** 的日期：
 - 讀取 `posts/{DATE}.md` 的內容。
-- 在各 section（`## boris_cherny · Threads`、`## trq212 (Thariq) · Thread Reader App`、`## claudeai · Anthropic Blog`、`## claudeai · Threads`、`## Claude Code · Changelog`）中找出所有 `**原文網址：**` 欄位值與 `**版本號 / 日期：**` 欄位值。
+- 在各 section（`## boris_cherny · Threads`、`## trq212 (Thariq) · Thread Reader App`、`## poteto · X`、`## claudeai · Anthropic Blog`、`## claudeai · Threads`、`## Claude Code · Changelog`）中找出所有 `**原文網址：**` 欄位值與 `**版本號 / 日期：**` 欄位值。
 - 記下這些值為「已知 URL/版本號集合」，後續步驟去重時使用。
 
 ## 3. chrome-devtools 通用流程
@@ -158,7 +158,7 @@ $dates | Format-Table -AutoSize
 5. WebSearch 也無結果：該 section 寫「（今日抓取失敗：Chrome DevTools 與 WebSearch 皆無法取得）」。
 6. 來源有抓到但**自上次 digest 後無新內容**：該 section 寫「（今日無更新）」。
 
-## 4. 五個來源詳細步驟
+## 4. 六個來源詳細步驟
 
 ### 4.1 來源 1：boris_cherny · Threads
 
@@ -209,6 +209,27 @@ $dates | Format-Table -AutoSize
   ```
   視實際頁面結構調整 selector。
 - **WebSearch fallback 查詢：** `Claude Code changelog {TODAY 月份英文}` 或 `Claude Code release {TODAY}`
+
+### 4.6 來源 6：poteto · X
+
+- **URL：** `https://x.com/poteto`（使用 §0.3 已驗證登入的 Chrome）
+- **就緒訊號（`wait_for`）：** 等待文字 `@poteto` 出現，且頁面已有貼文。
+- **解析與取時間（`evaluate_script`，只讀）：**
+  ```js
+  () => [...document.querySelectorAll('article[data-testid="tweet"]')].map(a => {
+    const time = a.querySelector('time');
+    return {
+      url: time?.closest('a')?.href ?? '',
+      datetime: time?.getAttribute('datetime') ?? '',
+      text: a.querySelector('[data-testid="tweetText"]')?.innerText ?? '',
+      context: a.querySelector('[data-testid="socialContext"]')?.innerText ?? '',
+    };
+  })
+  ```
+- **篩選：** 只收 `url` 為 `https://x.com/poteto/status/...` 的本人貼文（含引用貼文），略過純轉發。置頂貼文同樣依 `datetime` 判斷，不因排在最上面就視為新內容。時間判定與分桶同 §3.2（`datetime` 為 UTC）。
+- **取完整原文（必要時）：** 貼文被截斷時，再 `navigate_page` 到該貼文 URL 讀全文。
+- **WebSearch fallback 查詢：** `site:x.com/poteto` 或 `poteto X {TODAY 月份英文}`
+- **寫入：** section heading 為 `## poteto · X`，放在 `## trq212 (Thariq) · Thread Reader App` 之後，欄位同其他貼文來源。supplement 模式下，若既有檔案沒有這個 section 且有新貼文，就在該位置新增整個 section（前後以 `---` 分隔）。
 
 ## 5. 依日期分桶與去重
 
@@ -297,6 +318,12 @@ date: {DATE}
 ---
 
 ## trq212 (Thariq) · Thread Reader App
+
+[同格式]
+
+---
+
+## poteto · X
 
 [同格式]
 

@@ -3,6 +3,7 @@ import type { Post } from '../types'
 const AUTHOR_ICON: Record<string, string> = {
   boris_cherny: '🧵',
   trq212: '🐦',
+  poteto: '🥔',
   claudeai: '🤖',
   claude_code: '📋',
 }

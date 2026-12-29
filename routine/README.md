@@ -2,7 +2,7 @@
 
 ## 概覽
 
-這個 Routine 每天在本機 Claude Code 執行，瀏覽五個開發者來源，由 Claude 整理成每日 MD 檔案，直接 commit 並 push 到 main，觸發 GitHub Pages 自動部署。
+這個 Routine 每天在本機 Claude Code 執行，瀏覽六個開發者來源，由 Claude 整理成每日 MD 檔案，直接 commit 並 push 到 main，觸發 GitHub Pages 自動部署。
 
 ## 執行時間
 
@@ -14,6 +14,7 @@
 |------|------|-----|
 | boris_cherny | Threads | https://www.threads.com/@boris_cherny |
 | trq212 (Thariq) | Thread Reader App | https://threadreaderapp.com/user/trq212 |
+| poteto | X | https://x.com/poteto |
 | claudeai | Anthropic Blog | https://www.anthropic.com/news |
 | claudeai | Threads | https://www.threads.com/@claudeai |
 | Claude Code | Changelog | https://code.claude.com/docs/en/changelog |
@@ -94,7 +95,7 @@
 | 欄位 | 值 |
 |------|-----|
 | **Name** | `daily-digest` |
-| **Description** | `每日蒐集 5 個來源並 push 到 main` |
+| **Description** | `每日蒐集 6 個來源並 push 到 main` |
 | **Instructions** | 貼上 `routine/prompt.md` 全文 |
 | **Ask permissions** | `Default`（首次跑會問 git push 權限，確認後可在設定加入 allow list） |
 | **Select folder** | `C:\Users\Stanley\Desktop\01_coding\vibe_code\ai-info` |
@@ -106,7 +107,7 @@
 ```
 Routine 執行（09:00）
   ↓
-抓取五來源 → 產生 posts/YYYY-MM-DD.md
+抓取六來源 → 產生 posts/YYYY-MM-DD.md
   ↓
 git commit -m "digest: YYYY-MM-DD"
 git push origin main

@@ -24,6 +24,7 @@ const AUTHOR_CONFIGS: AuthorConfig[] = [
   { key: 'boris_cherny', heading: 'boris_cherny · Threads', source: 'Threads', type: 'post' },
   { key: 'trq212', heading: 'trq212 · X', source: 'X', type: 'post' },
   { key: 'trq212', heading: 'trq212 (Thariq) · Thread Reader App', source: 'Thread Reader App', type: 'post' },
+  { key: 'poteto', heading: 'poteto · X', source: 'X', type: 'post' },
   { key: 'claudeai', heading: 'claudeai · Anthropic Blog', source: 'Anthropic Blog', type: 'post' },
   // X（新來源，取代 Threads）
   { key: 'claudeai', heading: 'claudeai · X', source: 'X', type: 'post' },

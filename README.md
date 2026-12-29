@@ -1,6 +1,6 @@
 # Dev Daily Digest
 
-每日自動蒐集 Claude Code 生態圈五個來源的內容，由 Claude 以繁體中文改寫並解釋與前端工程師工作的關聯，部署為個人 GitHub Pages 網站。
+每日自動蒐集 Claude Code 生態圈六個來源的內容，由 Claude 以繁體中文改寫並解釋與前端工程師工作的關聯，部署為個人 GitHub Pages 網站。
 
 ## 功能
 
@@ -15,6 +15,7 @@
 |------|------|------|
 | boris_cherny | Threads | TypeScript / 開發工具 |
 | trq212 (Thariq Shihipar) | Thread Reader App | Anthropic 工程師，Claude Code 核心開發者 |
+| poteto | X | https://x.com/poteto |
 | claudeai | Anthropic Blog | Claude 官方公告與功能更新 |
 | claudeai | Threads | Claude 官方 Threads 帳號即時動態 |
 | Claude Code | Changelog | Claude Code 版本更新紀錄 |
@@ -23,7 +24,7 @@
 
 ```
 Claude Code Remote Routine (每日 02:00 Asia/Taipei)
-  → 瀏覽五來源 → 產生 posts/YYYY-MM-DD.md → 開 PR
+  → 瀏覽六來源 → 產生 posts/YYYY-MM-DD.md → 開 PR
     → 你 review & merge
       → GitHub Actions: build:json + vite build → GitHub Pages
 ```
